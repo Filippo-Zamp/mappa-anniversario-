@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Nostri Posti - Buon Anniversario!</title>
+    
+    <!-- Includo i CSS di Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <style>
+        /* Reset base */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        /* La mappa occupa tutto lo schermo */
+        #map {
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Stile personalizzato per i popup (le finestrelle che si aprono) */
+        .custom-popup .leaflet-popup-content-wrapper {
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .custom-popup .leaflet-popup-content {
+            margin: 15px;
+            text-align: center;
+            width: 250px !important; /* Forza la larghezza per far stare bene le foto */
+        }
+        .custom-popup img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            object-fit: cover;
+        }
+        .custom-popup h3 {
+            margin: 0 0 5px 0;
+            color: #d63384; /* Un colore un po' romantico, modificabile! */
+            font-size: 1.2rem;
+        }
+        .custom-popup .date {
+            display: block;
+            font-size: 0.85rem;
+            color: #6c757d;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        .custom-popup p {
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Contenitore della mappa -->
+    <div id="map"></div>
+
+    <!-- Includo il JS di Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script>
+        // 1. INIZIALIZZO LA MAPPA
+        // Le coordinate [45.4064, 11.8768] puntano su Padova (centriamo la mappa qui per ora!), zoom a livello 8.
+        const map = L.map('map').setView([45.4064, 11.8768], 8);
+
+        // 2. CARICO IL LIVELLO VISIVO DELLA MAPPA (OpenStreetMap)
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: ' Creato con ❤️ per il nostro 2° Anniversario'
+        }).addTo(map);
+
+        // 3. IL TUO DATABASE DEI RICORDI (L'array da popolare!)
+        const nostriPosti = [
+
+
+            
+            { //piaz san marco laurea
+                lat: 45.4341742999251, 
+                lng: 12.338482426366701, 
+                titolo: "La mia laurea 👨‍🎓​",
+                data: "9 Aprile 2025",
+                descrizione: "Anche se mi hai supportato verso la fine del mio periodo universitario, sei stata fondamentale per affrontare il periodo più difficile... quindi grazie mille per il tuo aiuto, questo traguardo è anche merito tuo ❤️❤️❤️",
+                immagine: "img/laurea.jpg"
+            },
+
+            { //firenze
+                lat: 43.77481559777327, 
+                lng: 11.251782998449983, 
+                titolo: "Viaggio a Firenzeee",
+                data: "8 Dicembre 2025",
+                descrizione: "Giornate molto intense e organizzate benissimo grazie al tuo programma, abbiamo visitato e conoscuto la cultura fiorentinaaaa a Nataleeeee",
+                immagine: "img/firenze.jpg"
+            },
+
+            { //sirmione 
+                lat: 45.49377569911642, 
+                lng: 10.607299553613986, 
+                titolo: "Viaggio a Sirmione",
+                data: "28 Giugno 2025",
+                descrizione: "Sono stati solo due giorni, ma molto intensi... abbiamo visto la spiaggia jamaicana, e non parliamo del bagno fatto prima di andare via...",
+                immagine: "img/sirmione.jpg"
+            },
+            
+            { //jesolo 
+                lat: 45.470160138390455, 
+                lng: 12.530339493027306, 
+                titolo: "Viaggio a Cavallino Treporti 🏖️​",
+                data: "9 Gennaio 2025",
+                descrizione: "Tra anziani che entrano in casetta, bagni al mare, nottate passate al capannina e partite a beach volley... dobbiamo ammettere che ci siamo divertiti",
+                immagine: "img/jesolo.jpg"
+            },
+            
+            { //lazza 
+                lat: 45.41376178806953, 
+                lng: 11.889586448419644, 
+                titolo: "Concerto Lazza 🎤​",
+                data: "15 Agosto 2025",
+                descrizione: "Biglietti acquistati una vita prima, quando ancora tutto era un incognita, ma per fortuna che li abbiamo presi🔥🔥🔥",
+                immagine: "img/lazza.jpg"
+            },
+            
+            { //gardaland 
+                lat: 45.455052508398666, 
+                lng: 10.713643582044853, 
+                titolo: "Gardaland 🎢​",
+                data: "7 Settembre 2025",
+                descrizione: "Bella giornata passata con belle persone",
+                immagine: "img/gardaland.jpg"
+            },
+           
+            { //sottomarina 
+                lat: 45.22790118648051, 
+                lng: 12.300525358387189, 
+                titolo: "Sottomarina 🏖️​",
+                data: "19 Agosto 2025",
+                descrizione: "Quante domeniche abbiamo passato in queste spiagge??? io ne ho perso il conto ahahah",
+                immagine: "img/sottomarina.jpg"
+            },
+
+            { //sottomarina 
+                lat: 45.60802056073573, 
+                lng: 12.882326145605774, 
+                titolo: "Concerto Bunker44 🎤​",
+                data: "11 Luglio 2024",
+                descrizione: "Anche se il ritorno è stato molto duro, la serata è stata stupenda",
+                immagine: "img/caorle.jpg"
+            },
+            
+            { //colli 
+                lat: 45.31066253233129, 
+                lng: 11.772764753150604, 
+                titolo: "Escursione Monte Ceva 🏔️​",
+                data: "8 Marzo 2025",
+                descrizione: "Tra bestemmie tirate a Giulio, catctus lanciati e risate con gli amici, abbiamo fatto una bellissima escursione... anche se la Kira se l'è vista davvero brutta ahahah",
+                immagine: "img/colli.jpg"
+            },
+            //45.78089661796629, 11.20724937041436
+            { //52 gall 
+                lat: 45.78089661796629, 
+                lng: 11.20724937041436, 
+                titolo: "Escursione 52 Gallerie 🏔️​",
+                data: "26 Agosto 2025",
+                descrizione: "Nebbia misteriosa, Grotte oscure e interminabili... siamo tornati a casa vivi!!!",
+                immagine: "img/gallerie.jpg"
+            },
+
+            { //levico 
+                lat: 46.01350112638852, 
+                lng: 11.288480526245095, 
+                titolo: "Viaggio a Levico",
+                data: "25 Ottobre 2024",
+                descrizione: "Primo viaggio passato noi due... indimenticabile❤️❤️",
+                immagine: "img/levico.jpg"
+            },
+            
+            { //piscina 
+                lat: 45.4056484971671, 
+                lng: 11.845433442374173, 
+                titolo: "Piscina - Padova 2000",
+                data: "14 Giugno 2025",
+                descrizione: "Ah allora siamo stati una volta in piscina insieme... ora ho paura che tu mi faccia il culo se facciamo a gara di vasche ahahah",
+                immagine: "img/piscina.jpg"
+            },
+
+            { //val di fassa 
+                lat: 46.43713670966292, 
+                lng: 11.693003182083308, 
+                titolo: "Viaggio a Val di Fassa 🏔️",
+                data: "16 Luglio 2025",
+                descrizione: "Finalmente ti ho fatto vedere e conoscere il luogo di cui ti raccontavo sempre",
+                immagine: "img/fassa.jpg"
+            },
+            
+            { //biliardo  
+                lat: 45.425481959687794, 
+                lng: 11.794153397386419, 
+                titolo: "Primo appuntamento 🌹​",
+                data: "15 Marzo 2024",
+                descrizione: "Okokok primo appuntamento... ma alla fine chi ha vinto???",
+                immagine: "img/biliardo.jpg"
+            }
+        ];
+
+        // 4. CREO I MARKER SULLA MAPPA
+        nostriPosti.forEach(posto => {
+            // Creo il marker per ogni luogo
+            const marker = L.marker([posto.lat, posto.lng]).addTo(map);
+
+            // Creo il contenuto HTML del popup
+            const popupContent = `
+                <div class="custom-popup">
+                    <img src="${posto.immagine}" alt="${posto.titolo}">
+                    <h3>${posto.titolo}</h3>
+                    <span class="date">${posto.data}</span>
+                    <p>${posto.descrizione}</p>
+                </div>
+            `;
+
+            // Lego il popup al marker
+            marker.bindPopup(popupContent);
+        });
+
+    </script>
+</body>
+</html>
